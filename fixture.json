@@ -1,0 +1,102 @@
+{
+  "handoffs": [
+    {
+      "id": "clean-receipt",
+      "artifact": "museum-hours.csv",
+      "revision": "v-new",
+      "required": [
+        "header",
+        "weekend-hours"
+      ],
+      "proofs": [
+        {
+          "artifact": "museum-hours.csv",
+          "revision": "v-new",
+          "check": "header",
+          "result": "pass"
+        },
+        {
+          "artifact": "museum-hours.csv",
+          "revision": "v-new",
+          "check": "weekend-hours",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "id": "stale-weekend-proof",
+      "artifact": "museum-hours.csv",
+      "revision": "v-new",
+      "required": [
+        "header",
+        "weekend-hours"
+      ],
+      "proofs": [
+        {
+          "artifact": "museum-hours.csv",
+          "revision": "v-new",
+          "check": "header",
+          "result": "pass"
+        },
+        {
+          "artifact": "museum-hours.csv",
+          "revision": "v-old",
+          "check": "weekend-hours",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "id": "conflicting-weekend-proof",
+      "artifact": "museum-hours.csv",
+      "revision": "v-new",
+      "required": [
+        "header",
+        "weekend-hours"
+      ],
+      "proofs": [
+        {
+          "artifact": "museum-hours.csv",
+          "revision": "v-new",
+          "check": "header",
+          "result": "pass"
+        },
+        {
+          "artifact": "museum-hours.csv",
+          "revision": "v-new",
+          "check": "weekend-hours",
+          "result": "pass"
+        },
+        {
+          "artifact": "museum-hours.csv",
+          "revision": "v-new",
+          "check": "weekend-hours",
+          "result": "fail"
+        }
+      ]
+    },
+    {
+      "id": "wrong-artifact",
+      "artifact": "museum-hours.csv",
+      "revision": "v-new",
+      "required": [
+        "header",
+        "weekend-hours"
+      ],
+      "proofs": [
+        {
+          "artifact": "museum-hours.csv",
+          "revision": "v-new",
+          "check": "header",
+          "result": "pass"
+        },
+        {
+          "artifact": "admissions.csv",
+          "revision": "v-new",
+          "check": "weekend-hours",
+          "result": "pass"
+        }
+      ]
+    }
+  ]
+}
